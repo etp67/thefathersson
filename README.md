@@ -47,5 +47,21 @@ The site is served straight from the `main` branch — no build step.
 2. Settings → **Pages** → Source: **Deploy from a branch** → `main` / `(root)` → Save.
 3. After a minute the site is live at `https://etp67.github.io/thefathersson/`.
 
-Every push to `main` republishes the site. To use a custom domain, enter it under
-Settings → Pages and point the domain's DNS at GitHub.
+Every push to `main` republishes the site.
+
+### Custom domain: thefatherssonhandyworks.com (registered at Cloudflare)
+
+The `CNAME` file in this repo tells GitHub Pages to serve the domain. In Cloudflare →
+the domain → **DNS → Records**, add these (Proxy status: **DNS only**, grey cloud):
+
+| Type  | Name  | Content               |
+|-------|-------|-----------------------|
+| A     | `@`   | `185.199.108.153`     |
+| A     | `@`   | `185.199.109.153`     |
+| A     | `@`   | `185.199.110.153`     |
+| A     | `@`   | `185.199.111.153`     |
+| CNAME | `www` | `etp67.github.io`     |
+
+Then in GitHub Settings → Pages, set Custom domain to `thefatherssonhandyworks.com`,
+wait for the DNS check to pass, and tick **Enforce HTTPS** (the certificate can take
+up to an hour to appear).
